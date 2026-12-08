@@ -1,0 +1,12 @@
+{
+  "name": "ci-triage-sample",
+  "version": "1.0.0",
+  "description": "Sample project to trigger GitHub Actions failures (flaky, bug, env) for n8n CI/CD log triage testing.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
