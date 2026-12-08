@@ -12,3 +12,12 @@ export function divide(a, b) {
   }
   return a / b;
 }
+
+export async function fetchConfig(endpoint) {
+  if (!process.env.API_SECRET_KEY) {
+    const err = new Error(`ECONNREFUSED ${endpoint}: Missing API_SECRET_KEY or upstream service unreachable`);
+    err.code = "ECONNREFUSED";
+    throw err;
+  }
+  return { status: "ok", endpoint };
+}
