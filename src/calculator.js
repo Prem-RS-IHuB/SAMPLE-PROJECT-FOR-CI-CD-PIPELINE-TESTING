@@ -2,6 +2,7 @@
  * Simple arithmetic and service helpers for CI PR testing.
  */
 
+// Addition helper
 export function add(a, b) {
   return a + b;
 }
