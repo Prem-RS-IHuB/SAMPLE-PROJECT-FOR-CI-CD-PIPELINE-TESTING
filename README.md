@@ -11,6 +11,8 @@ A minimal, zero-dependency Node.js project for testing an **n8n CI/CD Triage Wor
 
 ## Setup & Testing
 
+Run `npm test` locally before pushing.
+
 ### 1. Push `main` and all demo branches to GitHub
 ```bash
 git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
