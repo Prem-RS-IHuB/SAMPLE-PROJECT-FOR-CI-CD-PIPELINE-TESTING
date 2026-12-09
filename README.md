@@ -2,6 +2,8 @@
 
 A minimal, zero-dependency Node.js project for testing an **n8n CI/CD Triage Workflow** using real **GitHub Pull Requests** against `main`.
 
+Supports unit tests via `node --test`.
+
 ## Branches Included
 
 - `main`: Clean, passing baseline.
