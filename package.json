@@ -1,12 +1,25 @@
 {
-  "name": "ci-triage-sample",
+  "name": "ecommerce-checkout-api",
   "version": "1.0.0",
-  "description": "Sample project to trigger GitHub Actions failures (flaky, bug, env) for n8n CI/CD log triage testing.",
+  "description": "E-Commerce Order & Checkout REST API with Express.js and Vitest for CI/CD failure log triage.",
   "type": "module",
+  "main": "src/server.js",
   "scripts": {
-    "test": "node --test"
+    "start": "node src/server.js",
+    "start:envs": "node src/multiEnv.js",
+    "start:gateway": "node gateway/gateway.js",
+    "lint": "node --check gateway/gateway.js src/app.js src/server.js src/multiEnv.js src/config/env.js src/middleware/auth.js src/middleware/errorHandler.js src/routes/auth.js src/routes/health.js src/routes/orders.js src/routes/products.js src/services/pricing.js src/services/inventory.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "engines": {
     "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0",
+    "vitest": "^3.0.5"
   }
 }
