@@ -8,7 +8,8 @@
     "start": "node src/server.js",
     "start:envs": "node src/multiEnv.js",
     "start:gateway": "node gateway/gateway.js",
-    "lint": "node --check gateway/gateway.js src/app.js src/server.js src/multiEnv.js src/config/env.js src/middleware/auth.js src/middleware/errorHandler.js src/routes/auth.js src/routes/health.js src/routes/orders.js src/routes/products.js src/services/pricing.js src/services/inventory.js",
+    "start:all": "node src/startAll.js",
+    "lint": "node --check gateway/gateway.js src/app.js src/server.js src/multiEnv.js src/startAll.js src/config/env.js src/middleware/auth.js src/middleware/errorHandler.js src/routes/auth.js src/routes/health.js src/routes/orders.js src/routes/products.js src/services/pricing.js src/services/inventory.js",
     "test": "vitest run",
     "test:watch": "vitest"
   },
