@@ -1,31 +1,55 @@
-# CI/CD Flaky Test & Failure Log Triage — Sample Repo
+# E-Commerce Order & Checkout API
 
-A minimal, zero-dependency Node.js project for testing an **n8n CI/CD Triage Workflow** using real **GitHub Pull Requests** against `main`.
+Sample **Express.js + Vitest** REST API used for automated **CI/CD Failure Log Triage** and **Multi-Environment API Drift** demos.
 
-## Branches Included
+## Stack
 
-- `main`: Clean, passing baseline.
-- `fix/math-update`: Introduces a real code regression in `src/calculator.js` (`a - b` instead of `a + b`).
-- `feat/config-sync`: Introduces a test requiring `API_SECRET_KEY` (simulating a missing CI secret / `ECONNREFUSED` environment failure).
-- `feat/async-cache`: Adds a timing-sensitive async test that fails ~60% of the time (simulating a flaky test).
+- **Runtime:** Node.js `>=20.0.0` (ES Modules)
+- **Framework:** Express 4
+- **Testing:** Vitest + Supertest
 
-## Setup & Testing
+## API Endpoints
 
-### 1. Push `main` and all demo branches to GitHub
+### Public (Unprotected)
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `GET` | `/health` | Service health, environment, and version |
+| `POST` | `/api/auth/login` | Exchange credentials for a `Bearer` token |
+| `GET` | `/api/products` | List products (supports `?category=peripherals`) |
+| `GET` | `/api/products/:sku` | Get single product schema by SKU |
+
+### Auth-Protected (`Authorization: Bearer <token>`)
+| Method | Path | Description |
+| :--- | :--- | :--- |
+| `GET` | `/api/auth/me` | Return authenticated user profile |
+| `GET` | `/api/products/inventory/summary` | Inventory totals and low-stock SKUs |
+| `GET` | `/api/orders` | List orders for the authenticated user |
+| `POST` | `/api/orders` | Validate cart, reserve inventory, apply promo codes, create order |
+| `GET` | `/api/orders/:id` | Retrieve a confirmed order by ID |
+
+### Demo Credentials
+- Customer: `buyer@example.com` / `password123`
+- Admin: `admin@example.com` / `admin123`
+
+## Running Locally & with Docker Drift Manager
+
 ```bash
-git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
-git push -u origin main fix/math-update feat/config-sync feat/async-cache
+npm install
+cp .env.example .env
+
+# Single instance on http://0.0.0.0:3001 (reachable via host.docker.internal:3001/*)
+npm start
+
+# Multi-environment mode: DEV (4001), STAGE (4002), PROD (4003)
+npm run start:envs
+
+# Reverse-proxy gateway on http://0.0.0.0:8080 (/dev/*, /stage/*, /prod/*, /backend/*)
+npm run start:gateway
 ```
 
-### 2. Connect GitHub Webhook to n8n
-1. Go to your repo **Settings → Webhooks → Add webhook**.
-2. Set **Payload URL** to your n8n Webhook URL and **Content type** to `application/json`.
-3. Select **Let me select individual events** → check **Workflow runs** (`workflow_run`).
+## Lint & Tests
 
-### 3. Open Pull Requests to Trigger CI
-Open a PR on GitHub (or via `gh pr create`) from each branch into `main`:
-- `fix/math-update` → `main` (Code Bug)
-- `feat/config-sync` → `main` (Environment Issue)
-- `feat/async-cache` → `main` (Flaky Test)
-
-Each PR automatically triggers `CI Test Suite` on `pull_request` and sends the `workflow_run` payload (including `pull_requests[0].number` and `triggering_actor.login`) to n8n.
+```bash
+npm run lint
+npm test
+```
